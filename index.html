@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veux-tu être ma Valentine ?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            border: 3px solid #ffb3c1;
+            width: 400px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Espace entre les deux boutons au début */
+            height: 60px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        #noBtn {
+            background-color: #8a8a8a;
+            color: white;
+            /* On ne met pas de position fixed ici pour qu'il reste dans le flux au début */
+        }
+
+        /* Éléments de décor */
+        .decor {
+            position: absolute;
+            font-size: 2.5rem;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="decor" style="top: 15%; left: 10%;">🌹</div>
+    <div class="decor" style="top: 10%; right: 15%;">❤️</div>
+    <div class="decor" style="bottom: 15%; left: 15%;">💖</div>
+    <div class="decor" style="bottom: 10%; right: 10%;">🌹</div>
+
+    <div class="card" id="mainCard">
+        <h1>Veux-tu être ma Valentine ? ❤️</h1>
+        <div class="buttons-container">
+            <button id="yesBtn" onclick="accept()">OUI !</button>
+            <button id="noBtn">NON</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            // Au premier survol, on passe le bouton en 'fixed' pour qu'il puisse sortir de la carte
+            if (noBtn.style.position !== 'fixed') {
+                noBtn.style.position = 'fixed';
+            }
+
+            // Calcul des limites pour qu'il reste sur l'écran
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        // Événements pour le bouton "NON"
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Fonction de réussite
+        function accept() {
+            noBtn.style.display = 'none';
+            document.getElementById('mainCard').innerHTML = `
+                <h1 style="font-size: 2.2rem;">❤️ Miiiiiimiiiiiii ❤️</h1>
+                <p style="font-size: 1.2rem; color: #ff4d6d;">Hâte de passer la soirée avec toi.</p>
+                <div style="font-size: 5rem; margin-top: 20px;">🥰✨🎉</div>
+            `;
+        }
+    </script>
+</body>
+</html>
